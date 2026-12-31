@@ -9,6 +9,8 @@ Save Point is the custom frontend for the Capstone 3 videogame store. Browse con
 
 HTML, CSS, vanilla JavaScript, Bootstrap, Axios, Mustache, and GSAP. Libraries and fonts are served locally from this repository. The frontend runs as static files and has no build step.
 
+[`index.html`](index.html) loads the client scripts, which use Axios to call the API and Mustache to render templates.
+
 ## Run locally
 
 1. Start the backend with its MySQL development database. For a fresh development instance, import `database/create_database_videogamestore.sql` from the backend repository. Configure the MySQL connection for your environment and start Spring Boot with `./mvnw spring-boot:run` or `.\mvnw.cmd spring-boot:run` on Windows.
@@ -29,6 +31,14 @@ HTML, CSS, vanilla JavaScript, Bootstrap, Axios, Mustache, and GSAP. Libraries a
 - Cart quantities, line totals, and the cart total come from the API. **Place order** submits the cart to `POST /orders`, shows the returned order number, and reloads the cleared cart.
 - Order placement uses the backend's order endpoint. The backend currently has no payment-processing integration.
 - GSAP animates the hero entrance, its background position during scrolling, the main button's hover arrow, dialogs, the cart drawer, and feedback. Catalog cards reveal in groups as they enter the viewport while scrolling. The interface honors the browser's reduced-motion setting.
+
+## UML class diagram
+
+The diagram shows the client's six JavaScript classes, their main methods, and the dependencies between the services and `TemplateBuilder`.
+
+![Frontend UML class diagram](docs/diagramas/capstone-3-frontend.svg)
+
+[Open the interactive diagram](docs/diagramas/capstone-3-frontend.html)
 
 ## Screenshots
 
