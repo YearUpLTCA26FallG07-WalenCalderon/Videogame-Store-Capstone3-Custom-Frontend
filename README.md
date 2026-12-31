@@ -1,12 +1,11 @@
 # Capstone 3 · Frontend
 
-Cliente web de la tienda de videojuegos. [`index.html`](index.html) carga los scripts del cliente, que consulta la API con Axios y usa Mustache para renderizar las plantillas.
+Web client for the video game store. [`index.html`](index.html) loads the client scripts, which use Axios to call the API and Mustache to render templates.
 
-## Diagrama UML de clases
+## UML class diagram
 
-Muestra las seis clases JavaScript del cliente, sus métodos principales y las dependencias entre los servicios y `TemplateBuilder`.
+The diagram shows the client's six JavaScript classes, their main methods, and the dependencies between the services and `TemplateBuilder`.
 
-![Diagrama UML de clases del frontend](docs/diagramas/capstone-3-frontend.svg)
+![Frontend UML class diagram](docs/diagramas/capstone-3-frontend.svg)
 
-[Abrir la versión interactiva](docs/diagramas/capstone-3-frontend.html)
-
+[Open the interactive diagram](docs/diagramas/capstone-3-frontend.html)
