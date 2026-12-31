@@ -21,7 +21,7 @@ function bindHeroMotion() {
     if (!window.gsap) return;
 
     const scene = document.querySelector('.hero-scene');
-    const moveScene = gsap.quickSetter(scene, 'y', 'px');
+    const moveScene = gsap.quickSetter(scene, 'yPercent');
     let frame = 0;
     let previousOffset = 0;
 
@@ -29,7 +29,8 @@ function bindHeroMotion() {
         if (frame) return;
         frame = requestAnimationFrame(() => {
             frame = 0;
-            const offset = reducedMotion.matches ? 0 : Math.min(64, Math.max(0, window.scrollY * 0.18));
+            // Stay within the hero scene's 5% overscan so its top edge never shows.
+            const offset = reducedMotion.matches ? 0 : Math.min(4, Math.max(0, window.scrollY * 0.015));
             if (offset !== previousOffset) {
                 moveScene(offset);
                 previousOffset = offset;
@@ -56,7 +57,7 @@ let catalogObserver;
 
 function observeCatalogCards(catalog) {
     catalogObserver?.disconnect();
-    if (!catalog || !window.gsap || reducedMotion.matches) return;
+    if (!catalog || !window.gsap || !window.IntersectionObserver || reducedMotion.matches) return;
 
     catalogObserver = new IntersectionObserver((entries, observer) => {
         const entering = [];
@@ -68,13 +69,16 @@ function observeCatalogCards(catalog) {
         }
         if (entering.length) {
             animateFrom(entering, {
-                from: { opacity: 0.3, y: 24 },
-                to: { opacity: 1, y: 0, duration: 0.5, stagger: 0.05, ease: 'power2.out' }
+                from: { opacity: 0.9, y: 4 },
+                to: { opacity: 1, y: 0, duration: 0.24, ease: 'power2.out' }
             });
         }
-    }, { threshold: 0.14 });
+    }, { rootMargin: '0px 0px 4px' });
 
-    catalog.querySelectorAll('.product-card').forEach(card => catalogObserver.observe(card));
+    const viewportBottom = document.documentElement.clientHeight;
+    catalog.querySelectorAll('.product-card').forEach(card => {
+        if (card.getBoundingClientRect().top >= viewportBottom) catalogObserver.observe(card);
+    });
 }
 
 function openDialog(dialog) {

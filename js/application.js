@@ -114,6 +114,7 @@ function productView(product, index = 0) {
     return {
         ...product,
         image: productService.imageFor(product.imageUrl),
+        coverFrame: productService.coverFrameFor(product.imageUrl),
         priceLabel: currency.format(product.price),
         type: product.subCategory || categoryName,
         inStock: product.stock > 0,

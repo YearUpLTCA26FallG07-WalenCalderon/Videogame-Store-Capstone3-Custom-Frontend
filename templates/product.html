@@ -2,7 +2,9 @@
     {{#products}}
     <article class="product-card">
         <button type="button" class="product-art" data-action="product-detail" data-product="{{productId}}" aria-label="View {{name}}">
-            <img src="{{image}}" alt="" loading="{{loading}}" decoding="async">
+            <span class="product-art-frame{{#coverFrame}} product-art-frame-fitted{{/coverFrame}}"{{#coverFrame}} style="{{coverFrame}}"{{/coverFrame}}>
+                <img src="{{image}}" alt="" loading="{{loading}}" decoding="async">
+            </span>
         </button>
         <div class="product-body">
             <p class="product-type">{{type}}</p>
