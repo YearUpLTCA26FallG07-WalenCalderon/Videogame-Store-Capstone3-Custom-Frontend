@@ -1,42 +1,21 @@
-
-<div class="filter-box">
-  &nbsp;
-
+<div class="dialog-heading">
+    <h2 id="modal-title" tabindex="-1">Your profile</h2>
+    <button type="button" class="close-button" data-action="close" aria-label="Close profile">×</button>
 </div>
-<div id="content" class="content-form">
-  <h1>Profile</h1>
-  <div class="form-floating mb-3">
-    <input type="text" class="form-control" id="firstName" value='{{firstName}}'>
-    <label for="firstName">First Name</label>
-  </div>
-  <div class="form-floating mb-3">
-    <input type="text" class="form-control" id="lastName" value='{{lastName}}'>
-    <label for="lastName">Last Name</label>
-  </div>
-  <div class="form-floating mb-3">
-    <input type="text" class="form-control" id="phone" value='{{phone}}'>
-    <label for="phone">Phone</label>
-  </div>
-  <div class="form-floating mb-3">
-    <input type="text" class="form-control" id="email" value='{{email}}'>
-    <label for="email">Email</label>
-  </div>
-  <div class="form-floating mb-3">
-    <input type="text" class="form-control" id="address" value='{{address}}'>
-    <label for="address">Address</label>
-  </div>
-  <div class="form-floating mb-3">
-    <input type="text" class="form-control" id="city" value='{{city}}'>
-    <label for="city">City</label>
-  </div>
-  <div class="form-floating mb-3">
-    <input type="text" class="form-control" id="state" value='{{state}}'>
-    <label for="state">State</label>
-  </div>
-  <div class="form-floating mb-3">
-    <input type="text" class="form-control" id="zip" value='{{zip}}'>
-    <label for="zip">Zip</label>
-  </div>
-
-  <button class="btn btn-outline-danger" onclick="saveProfile()">Update</button>
-</div>
+{{#loading}}<div class="modal-form"><span class="spinner-border spinner-border-sm" aria-hidden="true"></span> Loading profile…</div>{{/loading}}
+{{#error}}<div class="modal-form"><p class="form-feedback">{{error}}</p><button type="button" class="btn btn-outline-light" data-action="profile">Retry</button></div>{{/error}}
+{{#profile}}
+<form id="profile-form" class="modal-form">
+    <p class="modal-description">Contact and shipping details for your orders.</p>
+    <div class="profile-fields">
+        {{#fields}}
+        <div class="{{layout}}">
+            <label class="form-label" for="profile-{{name}}">{{label}}</label>
+            <input class="form-control" id="profile-{{name}}" name="{{name}}" type="{{type}}" value="{{value}}" maxlength="{{length}}" autocomplete="{{autocomplete}}">
+        </div>
+        {{/fields}}
+    </div>
+    <p class="form-feedback" role="status" hidden></p>
+    <button type="submit" class="btn btn-primary">Save profile</button>
+</form>
+{{/profile}}

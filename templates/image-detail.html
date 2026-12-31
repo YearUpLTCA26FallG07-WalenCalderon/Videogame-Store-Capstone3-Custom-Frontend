@@ -1,18 +1,15 @@
-<div id="image-detail-form" class="modal" onclick="hideModalForm()">
-  <div class="modal-dialog" role="document">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="image-header">{{name}}</h5>
-        <button type="button" class="btn-close" onclick="hideModalForm()" data-bs-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true"></span>
-        </button>
-      </div>
-      <div class="modal-body">
-        <div>
-        <img id="product-image" src="{{imageUrl}}" alt="">
-        </div>
-      </div>
+<div class="dialog-heading">
+    <h2 id="modal-title">{{name}}</h2>
+    <button type="button" class="close-button" data-action="close" aria-label="Close product details">×</button>
+</div>
+<img class="detail-image" src="{{image}}" alt="{{name}} artwork">
+<div class="modal-form">
+    {{#type}}<p class="product-type">{{type}}</p>{{/type}}
+    <p class="modal-description">{{description}}</p>
+    <div class="detail-footer">
+        <strong class="product-price">{{priceLabel}}</strong>
+        {{#inStock}}<button type="button" class="btn btn-primary" data-action="add" data-product="{{productId}}">Add to cart</button>{{/inStock}}
+        {{^inStock}}<span class="stock-label">Out of stock</span>{{/inStock}}
     </div>
-  </div>
-
+    <p class="detail-feedback" role="status" hidden></p>
 </div>

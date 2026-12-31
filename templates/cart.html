@@ -1,16 +1,47 @@
-
-<div class="filter-box">
-  &nbsp;
-
+{{#loading}}
+<div class="drawer-state" role="status"><span class="spinner-border spinner-border-sm" aria-hidden="true"></span> Loading your cart…</div>
+{{/loading}}
+{{#order}}
+<div class="drawer-state order-state" role="status">
+    <span class="order-check" aria-hidden="true">✓</span>
+    <h3>Order placed</h3>
+    <p>Order #{{orderId}} has been created.</p>
+    <button type="button" class="btn btn-primary" data-action="close">Continue shopping</button>
 </div>
-<div id="content" class="content-form">
-  <div class="cart-header">
-    <h1>Cart</h1>
-    <button class="btn btn-danger" onclick="clearCart()">Clear</button>
-  </div>
-<div id="cart-item-list">
+{{/order}}
+{{#error}}<p class="drawer-error" role="status">{{error}}</p>{{/error}}
+{{#retry}}<div class="drawer-state"><button type="button" class="btn btn-outline-light" data-action="retry-cart">Reload cart</button></div>{{/retry}}
+{{#empty}}
+<div class="drawer-state empty-cart">
+    <span class="bag-icon" aria-hidden="true"></span>
+    <h3>Your cart is empty</h3>
+    <p>Add a game or some gear to get started.</p>
+    <button type="button" class="btn btn-primary" data-action="close">Continue shopping</button>
 </div>
-
+{{/empty}}
+{{#hasItems}}
+<ul class="cart-list">
+    {{#items}}
+    <li class="cart-item">
+        <img src="{{image}}" alt="">
+        <div class="cart-item-body">
+            <h3>{{name}}</h3>
+            <div class="cart-item-bottom">
+                <div class="stepper" role="group" aria-label="Quantity for {{name}}">
+                    <button type="button" data-action="quantity" data-product="{{id}}" data-delta="-1" aria-label="Decrease quantity for {{name}}" {{#atMinimum}}disabled{{/atMinimum}}>−</button>
+                    <span>{{quantity}}</span>
+                    <button type="button" data-action="quantity" data-product="{{id}}" data-delta="1" aria-label="Increase quantity for {{name}}">+</button>
+                </div>
+                <span class="line-total">{{lineTotal}}</span>
+            </div>
+        </div>
+    </li>
+    {{/items}}
+</ul>
+<div class="cart-summary">
+    <div class="cart-total"><span>Cart total</span><strong>{{total}}</strong></div>
+    <p>Orders use the shipping address saved in your profile.</p>
+    <button type="button" class="btn btn-primary" data-action="checkout">Place order <span aria-hidden="true">↗</span></button>
+    <button type="button" class="text-button clear-cart" data-action="clear-cart">Clear cart</button>
 </div>
-
-
+{{/hasItems}}

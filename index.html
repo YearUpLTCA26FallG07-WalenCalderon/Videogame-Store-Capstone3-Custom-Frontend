@@ -1,47 +1,133 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-
-    <!--  CSS  -->
-    <link rel="stylesheet" href="css/lib/bootstrap.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Shop video games and gaming gear at Save Point.">
+    <meta name="theme-color" content="#101310">
+    <title>Save Point — Games & Gear</title>
+    <link rel="icon" href="images/save-point.png">
+    <link rel="stylesheet" href="css/lib/bootstrap.min.css">
     <link rel="stylesheet" href="css/main.css">
-
-    <!--  JS  -->
-    <script src="js/lib/axios.min.js"></script>
-    <script src="js/lib/mustache.js"></script>
-    <script src="js/lib/bootstrap.min.js"></script>
-    <script src="js/lib/jquery.min.js"></script>
-
-    <script src="js/config.js"></script>
-    <script src="js/template-builder.js"></script>
-    <script src="js/services/products-service.js"></script>
-    <script src="js/services/categories-service.js"></script>
-    <script src="js/services/user-service.js"></script>
-    <script src="js/services/profile-service.js"></script>
-    <script src="js/services/shoppingcart-service.js"></script>
-
-    <script src="js/filter.js"></script>
-
-
-    <script src="js/application.js"></script>
+    <script defer src="js/lib/axios.min.js"></script>
+    <script defer src="js/lib/mustache.js"></script>
+    <script defer src="js/lib/gsap.min.js"></script>
+    <script defer src="js/config.js"></script>
+    <script defer src="js/template-builder.js"></script>
+    <script defer src="js/services/products-service.js"></script>
+    <script defer src="js/services/categories-service.js"></script>
+    <script defer src="js/services/user-service.js"></script>
+    <script defer src="js/services/profile-service.js"></script>
+    <script defer src="js/services/shoppingcart-service.js"></script>
+    <script defer src="js/motion.js"></script>
+    <script defer src="js/application.js"></script>
 </head>
-<body>
+<body id="top">
+    <a class="skip-link" href="#catalog">Skip to catalog</a>
+    <header class="site-header">
+        <div class="site-width header-inner">
+            <a class="brand" href="#top" aria-label="Save Point home">
+                <span class="brand-mark" aria-hidden="true"></span>
+                <span>SAVE<span class="brand-accent">POINT</span></span>
+            </a>
+            <nav aria-label="Main navigation" class="main-nav">
+                <a href="#catalog">Store</a>
+            </nav>
+            <div class="header-actions">
+                <button type="button" class="account-button" data-action="sign-in" id="sign-in">Sign in</button>
+                <button type="button" class="account-button" data-action="profile" id="account" hidden>Profile</button>
+                <button type="button" class="account-button sign-out" data-action="logout" id="sign-out" hidden>Sign out</button>
+                <button type="button" class="cart-button" data-action="view-cart" aria-haspopup="dialog">
+                    <span class="bag-icon" aria-hidden="true"></span>
+                    <span>Cart</span>
+                    <span id="cart-count" class="cart-count" aria-label="0 items">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
 
-    <header id="header-user"></header>
+    <main>
+        <section class="hero" aria-labelledby="hero-title">
+            <img class="hero-art" src="images/products/league-legends.jpg" alt="" fetchpriority="high">
+            <div class="site-width hero-inner">
+                <div class="hero-copy">
+                    <p class="kicker hero-line"><span aria-hidden="true"></span> THE GAMES &amp; GEAR STORE</p>
+                    <h1 id="hero-title" class="hero-line">FIND YOUR NEXT<br><em>ADVENTURE.</em></h1>
+                    <p class="hero-description hero-line">Discover new worlds, revisit your favorites, and gear up for your next session.</p>
+                    <div class="hero-line"><a href="#catalog" class="btn btn-primary hero-cta">Explore the store <span aria-hidden="true">↘</span></a></div>
+                </div>
+                <p class="hero-caption"><span aria-hidden="true"></span> League of Legends artwork</p>
+            </div>
+        </section>
 
-    <section id="errors">
-    </section>
+        <section id="catalog" class="catalog site-width" aria-labelledby="catalog-title">
+            <div class="catalog-heading">
+                <div>
+                    <h2 id="catalog-title">Explore the catalog</h2>
+                    <p id="result-count" class="result-count" role="status">Loading games and gear…</p>
+                </div>
+                <label class="sort-control" for="product-sort"><span>Sort by</span>
+                    <select id="product-sort" class="form-select">
+                        <option value="featured">Featured first</option>
+                        <option value="price-asc">Price, low to high</option>
+                        <option value="price-desc">Price, high to low</option>
+                        <option value="name">Name, A–Z</option>
+                    </select>
+                </label>
+            </div>
+            <div id="categories" class="category-list" role="group" aria-label="Categories">
+                <button class="category-button" type="button" data-category="" aria-pressed="true">All products</button>
+            </div>
+            <p id="category-error" class="category-error" hidden>Categories are unavailable. <button class="text-button" data-action="retry-categories" type="button">Retry</button></p>
 
-    <section id="login"></section>
-
-    <main id="main">
+            <div class="catalog-layout">
+                <details id="filters" class="filters" open>
+                    <summary>Filters</summary>
+                    <form id="filter-form">
+                        <div class="filter-section">
+                            <label for="genre" class="form-label">Genre / type</label>
+                            <select class="form-select" id="genre" name="subCategory"><option value="">All genres &amp; types</option></select>
+                        </div>
+                        <fieldset class="filter-section">
+                            <legend>Price range</legend>
+                            <div class="price-inputs">
+                                <label for="min-price">Min ($)<input id="min-price" name="minPrice" type="number" min="0" step="0.01" inputmode="decimal" class="form-control" placeholder="0"></label>
+                                <label for="max-price">Max ($)<input id="max-price" name="maxPrice" type="number" min="0" step="0.01" inputmode="decimal" class="form-control" placeholder="Any"></label>
+                            </div>
+                        </fieldset>
+                        <div class="filter-buttons">
+                            <button type="submit" class="btn btn-outline-light">Apply filters</button>
+                            <button type="button" data-action="reset-filters" class="text-button">Reset</button>
+                        </div>
+                    </form>
+                </details>
+                <div id="catalog-results" class="catalog-results" aria-busy="true">
+                    <div class="state-panel"><span class="spinner-border spinner-border-sm" aria-hidden="true"></span> Loading the catalog…</div>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <footer></footer>
+    <footer class="site-footer">
+        <div class="site-width footer-inner">
+            <a href="#top" class="brand"><span class="brand-mark" aria-hidden="true"></span><span>SAVE<span class="brand-accent">POINT</span></span></a>
+            <span>Capstone 3 · Games &amp; gear</span>
+            <a class="text-button" href="#catalog">Back to the catalog ↑</a>
+        </div>
+    </footer>
 
+    <dialog id="cart-dialog" class="store-dialog cart-dialog" aria-labelledby="cart-title">
+        <div class="dialog-heading">
+            <h2 id="cart-title" tabindex="-1">Your cart</h2>
+            <button type="button" class="close-button" data-action="close" aria-label="Close cart">×</button>
+        </div>
+        <div id="cart-content" class="cart-content"></div>
+    </dialog>
 
+    <dialog id="store-modal" class="store-dialog store-modal" aria-labelledby="modal-title">
+        <div id="modal-content"></div>
+    </dialog>
+
+    <div class="toasts" aria-live="polite" aria-atomic="true" id="toasts"></div>
 </body>
 </html>

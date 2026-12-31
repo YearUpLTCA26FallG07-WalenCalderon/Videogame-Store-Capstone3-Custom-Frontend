@@ -1,27 +1,13 @@
-<div id="login-form" class="modal">
-  <div class="modal-dialog" role="document">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" >Login</h5>
-        <button type="button" class="btn-close" onclick="hideModalForm()" data-bs-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true"></span>
-        </button>
-      </div>
-      <div class="modal-body">
-        <div class="form-floating mb-3">
-          <input type="text" class="form-control" id="username" placeholder="username">
-          <label for="username">Username</label>
-        </div>
-        <div class="form-floating mb-3">
-          <input type="password" class="form-control" id="password" placeholder="password">
-          <label for="password">Password</label>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" onclick="hideModalForm()">Cancel</button>
-        <button type="button" class="btn btn-primary" onclick="login()">Login</button>
-      </div>
-    </div>
-  </div>
-
+<div class="dialog-heading">
+    <h2 id="modal-title">Sign in</h2>
+    <button type="button" class="close-button" data-action="close" aria-label="Close sign-in form">×</button>
 </div>
+<form id="login-form" class="modal-form">
+    {{#message}}<p class="modal-description">{{message}}</p>{{/message}}
+    <label for="username" class="form-label">Username</label>
+    <input class="form-control" id="username" name="username" autocomplete="username" required autofocus>
+    <label for="password" class="form-label">Password</label>
+    <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required>
+    <p class="form-feedback" role="status" hidden></p>
+    <button type="submit" class="btn btn-primary">Sign in</button>
+</form>

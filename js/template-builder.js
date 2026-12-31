@@ -1,69 +1,16 @@
-let templateBuilder = {};
+class TemplateBuilder {
+    templates = {};
 
-class TemplateBuilder
-{
-    build(templateName, value, target, callback)
-    {
-        axios.get(`templates/${templateName}.html`)
-            .then(response => {
-                try
-                {
-                    const template = response.data;
-                    const html = Mustache.render(template, value);
-                    document.getElementById(target).innerHTML = html;
-
-                    if(callback) callback();
-                }
-                catch(e)
-                {
-                    console.log(e);
-                }
-            })
+    async load(names) {
+        await Promise.all(names.map(async name => {
+            const { data } = await axios.get(`templates/${name}.html`);
+            this.templates[name] = data;
+        }));
     }
 
-    clear(target)
-    {
-        document.getElementById(target).innerHTML = "";
+    render(name, data, target) {
+        target.innerHTML = Mustache.render(this.templates[name], data);
     }
-
-    append(templateName, value, target)
-    {
-        axios.get(`templates/${templateName}.html`)
-             .then(response => {
-                 try
-                 {
-                     const template = response.data;
-                     const html = Mustache.render(template, value);
-
-                     const element = this.createElementFromHTML(html);
-                     const parent = document.getElementById(target);
-                     parent.appendChild(element);
-
-                     if(target == "errors")
-                     {
-                         setTimeout(() => {
-                             parent.removeChild(element);
-                         }, 3000);
-                     }
-                 }
-                 catch(e)
-                 {
-                     console.log(e);
-                 }
-             })
-    }
-
-    createElementFromHTML(htmlString)
-    {
-        const div = document.createElement('div');
-        div.innerHTML = htmlString.trim();
-
-        // Change this to div.childNodes to support multiple top-level nodes.
-        return div.firstChild;
-    }
-
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    templateBuilder = new TemplateBuilder();
-});
+const templateBuilder = new TemplateBuilder();
