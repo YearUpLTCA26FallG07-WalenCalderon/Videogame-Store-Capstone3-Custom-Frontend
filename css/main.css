@@ -189,9 +189,13 @@ h1, h2, h3, p { margin: 0; }
         linear-gradient(90deg, #101a15 2%, #101a15f2 22%, #101a15ba 42%, #101a1538 74%, #101a151a),
         linear-gradient(0deg, #0a140ed0, transparent 25%);
 }
-.hero-art {
+.hero-scene {
     position: absolute;
     z-index: -2;
+    inset: -5% 0;
+}
+.hero-art {
+    position: absolute;
     width: 83%;
     height: 100%;
     inset: 0 0 0 auto;
@@ -479,7 +483,10 @@ h1, h2, h3, p { margin: 0; }
 .close-button:hover { color: var(--green); border-color: var(--green); }
 .modal-form { display: grid; padding: 20px 22px 22px; }
 .modal-form .form-label { margin-bottom: 6px; }
-#login-form input { margin-bottom: 15px; }
+#login-form input, #register-form input { margin-bottom: 15px; }
+.auth-switch { margin-top: 15px; text-align: center; font-size: 0.82rem; color: var(--muted); }
+.auth-switch .text-button { color: var(--green); font-size: inherit; padding: 3px 2px; }
+.auth-switch .text-button:hover { color: var(--green-bright); }
 .profile-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 17px; }
 .full-width { grid-column: 1 / -1; }
 .modal-description { color: var(--muted); line-height: 1.6; margin-bottom: 14px; }

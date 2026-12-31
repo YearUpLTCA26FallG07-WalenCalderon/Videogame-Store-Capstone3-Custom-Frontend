@@ -3,11 +3,12 @@
     <button type="button" class="close-button" data-action="close" aria-label="Close sign-in form">×</button>
 </div>
 <form id="login-form" class="modal-form">
-    {{#message}}<p class="modal-description">{{message}}</p>{{/message}}
+    {{#message}}<p class="modal-description" role="status">{{message}}</p>{{/message}}
     <label for="username" class="form-label">Username</label>
-    <input class="form-control" id="username" name="username" autocomplete="username" required autofocus>
+    <input class="form-control" id="username" name="username" autocomplete="username" value="{{username}}" required>
     <label for="password" class="form-label">Password</label>
     <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required>
     <p class="form-feedback" role="status" hidden></p>
     <button type="submit" class="btn btn-primary">Sign in</button>
+    <p class="auth-switch">New to Save Point? <button class="text-button" type="button" data-action="create-account">Create an account</button></p>
 </form>

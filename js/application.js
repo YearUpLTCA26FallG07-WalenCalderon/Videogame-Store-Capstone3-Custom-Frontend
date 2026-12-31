@@ -24,7 +24,7 @@ let catalogRequest;
 let photosReady;
 let noticeTimer;
 let modalRevision = 0;
-let loginRequest;
+let authRequest;
 let nextAfterLogin;
 let cart = null;
 let cartBusy = false;
@@ -65,6 +65,7 @@ function renderGenres(items) {
 }
 
 function catalogState(message, action, label) {
+    observeCatalogCards(null);
     const panel = document.createElement('div');
     panel.className = 'state-panel';
     const text = document.createElement('p');
@@ -120,7 +121,7 @@ function productView(product, index = 0) {
     };
 }
 
-function renderProducts(animate = true) {
+function renderProducts() {
     if (!products.length) {
         elements.count.textContent = '0 products';
         catalogState('No products match these filters.', 'reset-filters', 'Reset filters');
@@ -137,7 +138,7 @@ function renderProducts(animate = true) {
     const count = products.length;
     elements.count.textContent = `${count} ${count === 1 ? 'product' : 'products'}`;
     templateBuilder.render('product', { products: sorted.map(productView) }, elements.results);
-    if (animate) animateProducts();
+    observeCatalogCards(elements.results);
 }
 
 function selectCategory(value) {
@@ -214,17 +215,17 @@ function showModal(template, data) {
     openDialog(elements.modal);
 }
 
-function showLogin(message, afterLogin) {
+function showLogin(message, afterLogin, username = '') {
     nextAfterLogin = afterLogin;
     ++modalRevision;
-    showModal('login-form', { message });
-    document.querySelector('#username').focus();
+    showModal('login-form', { message, username });
+    document.querySelector(username ? '#password' : '#username').focus();
 }
 
 async function submitLogin(form) {
-    if (loginRequest) return;
+    if (authRequest) return;
     const request = new AbortController();
-    loginRequest = request;
+    authRequest = request;
     const submit = form.querySelector('[type="submit"]');
     submit.disabled = true;
     submit.textContent = 'Signing in…';
@@ -249,16 +250,61 @@ async function submitLogin(form) {
             formFeedback(form, message);
         }
     } finally {
-        if (loginRequest === request) loginRequest = null;
+        if (authRequest === request) authRequest = null;
         submit.disabled = false;
         submit.textContent = 'Sign in';
     }
 }
 
+function showRegistration() {
+    if (authRequest) return;
+    showModal('register-form', {});
+    document.querySelector('#register-username').focus();
+}
+
+async function submitRegistration(form) {
+    if (authRequest) return;
+
+    const { username, password, confirmPassword } = Object.fromEntries(new FormData(form));
+    const accountName = username.trim();
+    if (!accountName) {
+        formFeedback(form, 'Enter a username.');
+        return;
+    }
+    if (password !== confirmPassword) {
+        formFeedback(form, 'Your passwords do not match.');
+        return;
+    }
+
+    const request = new AbortController();
+    authRequest = request;
+    const submit = form.querySelector('[type="submit"]');
+    submit.disabled = true;
+    submit.textContent = 'Creating account…';
+    formFeedback(form, '');
+    try {
+        await userService.register(accountName, password, confirmPassword, request.signal);
+        if (!request.signal.aborted) {
+            showLogin('Account created. Sign in to continue.', nextAfterLogin, accountName);
+        }
+    } catch (error) {
+        if (!request.signal.aborted) {
+            const message = error.response?.status === 400
+                ? 'This username is unavailable. Try another username or sign in.'
+                : 'We couldn’t create your account. Please try again.';
+            formFeedback(form, message);
+        }
+    } finally {
+        if (authRequest === request) authRequest = null;
+        submit.disabled = false;
+        submit.textContent = 'Create account';
+    }
+}
+
 function clearSession(message, removeStoredUser = true) {
     userService.logout(removeStoredUser);
-    loginRequest?.abort();
-    loginRequest = null;
+    authRequest?.abort();
+    authRequest = null;
     nextAfterLogin = undefined;
     ++modalRevision;
     closeDialog(elements.modal, true);
@@ -500,6 +546,10 @@ function showProduct(id) {
 
 const actions = {
     'sign-in': () => showLogin(),
+    'create-account': showRegistration,
+    'back-to-sign-in': () => {
+        if (!authRequest) showLogin(undefined, nextAfterLogin);
+    },
     logout: () => clearSession('Signed out.'),
     profile: showProfile,
     'view-cart': viewCart,
@@ -531,6 +581,7 @@ function bindEvents() {
         event.preventDefault();
         if (form.id === 'filter-form') applyFilters();
         if (form.id === 'login-form') submitLogin(form);
+        if (form.id === 'register-form') submitRegistration(form);
         if (form.id === 'profile-form') saveProfile(form);
     });
 
@@ -555,8 +606,8 @@ function bindEvents() {
     elements.modal.addEventListener('close', () => {
         if (elements.modal.open) return;
         ++modalRevision;
-        loginRequest?.abort();
-        loginRequest = null;
+        authRequest?.abort();
+        authRequest = null;
         nextAfterLogin = undefined;
         elements.modalContent.replaceChildren();
     });
@@ -571,13 +622,14 @@ function bindEvents() {
 
 async function startStore() {
     animateHero();
+    bindHeroMotion();
     const desktop = window.matchMedia('(min-width: 850px)');
     elements.filters.open = desktop.matches;
     desktop.addEventListener('change', event => { elements.filters.open = event.matches; });
     updateAccount();
 
     try {
-        await templateBuilder.load(['product', 'login-form', 'profile', 'image-detail', 'cart']);
+        await templateBuilder.load(['product', 'login-form', 'register-form', 'profile', 'image-detail', 'cart']);
     } catch {
         elements.count.textContent = 'Store unavailable';
         elements.results.setAttribute('aria-busy', 'false');

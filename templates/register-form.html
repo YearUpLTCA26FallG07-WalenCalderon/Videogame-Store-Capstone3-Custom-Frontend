@@ -1,0 +1,15 @@
+<div class="dialog-heading">
+    <h2 id="modal-title">Create an account</h2>
+    <button type="button" class="close-button" data-action="close" aria-label="Close registration form">×</button>
+</div>
+<form id="register-form" class="modal-form">
+    <label for="register-username" class="form-label">Username</label>
+    <input class="form-control" id="register-username" name="username" autocomplete="username" maxlength="50" required>
+    <label for="register-password" class="form-label">Password</label>
+    <input class="form-control" id="register-password" name="password" type="password" autocomplete="new-password" required>
+    <label for="register-confirm-password" class="form-label">Confirm password</label>
+    <input class="form-control" id="register-confirm-password" name="confirmPassword" type="password" autocomplete="new-password" required>
+    <p class="form-feedback" role="status" hidden></p>
+    <button type="submit" class="btn btn-primary">Create account</button>
+    <p class="auth-switch">Already have an account? <button class="text-button" type="button" data-action="back-to-sign-in">Sign in</button></p>
+</form>

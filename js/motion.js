@@ -17,14 +17,64 @@ function animateHero() {
     });
 }
 
-function animateProducts() {
-    const firstCards = Array.from(document.querySelectorAll('.product-card')).slice(0, 8);
-    if (firstCards.length) {
-        animateFrom(firstCards, {
-            from: { opacity: 0, y: 9 },
-            to: { opacity: 1, y: 0, duration: 0.27, stagger: 0.035, ease: 'power2.out' }
+function bindHeroMotion() {
+    if (!window.gsap) return;
+
+    const scene = document.querySelector('.hero-scene');
+    const moveScene = gsap.quickSetter(scene, 'y', 'px');
+    let frame = 0;
+    let previousOffset = 0;
+
+    function syncScene() {
+        if (frame) return;
+        frame = requestAnimationFrame(() => {
+            frame = 0;
+            const offset = reducedMotion.matches ? 0 : Math.min(64, Math.max(0, window.scrollY * 0.18));
+            if (offset !== previousOffset) {
+                moveScene(offset);
+                previousOffset = offset;
+            }
         });
     }
+
+    window.addEventListener('scroll', syncScene, { passive: true });
+    reducedMotion.addEventListener('change', syncScene);
+    syncScene();
+
+    const callToAction = document.querySelector('.hero-cta');
+    const arrow = callToAction.querySelector('span');
+    callToAction.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'touch') return;
+        animateFrom(arrow, {
+            from: { x: 0, y: 0 },
+            to: { x: 4, y: 3, duration: 0.19, repeat: 1, yoyo: true, overwrite: 'auto', ease: 'power2.inOut' }
+        });
+    });
+}
+
+let catalogObserver;
+
+function observeCatalogCards(catalog) {
+    catalogObserver?.disconnect();
+    if (!catalog || !window.gsap || reducedMotion.matches) return;
+
+    catalogObserver = new IntersectionObserver((entries, observer) => {
+        const entering = [];
+        for (const entry of entries) {
+            if (entry.isIntersecting) {
+                observer.unobserve(entry.target);
+                entering.push(entry.target);
+            }
+        }
+        if (entering.length) {
+            animateFrom(entering, {
+                from: { opacity: 0.3, y: 24 },
+                to: { opacity: 1, y: 0, duration: 0.5, stagger: 0.05, ease: 'power2.out' }
+            });
+        }
+    }, { threshold: 0.14 });
+
+    catalog.querySelectorAll('.product-card').forEach(card => catalogObserver.observe(card));
 }
 
 function openDialog(dialog) {

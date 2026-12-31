@@ -19,6 +19,10 @@ class UserService {
         return this.currentUser !== null;
     }
 
+    register(username, password, confirmPassword, signal) {
+        return api.post('/register', { username, password, confirmPassword, role: 'USER' }, { signal });
+    }
+
     async login(username, password, signal) {
         const { data } = await api.post('/login', { username, password }, { signal });
         if (signal.aborted) return;

@@ -19,15 +19,16 @@ HTML, CSS, vanilla JavaScript, Bootstrap, Axios, Mustache, and GSAP. Libraries a
    npx --yes http-server . -a 127.0.0.1 -p 5500 -c-1
    ```
 
-4. Open [http://127.0.0.1:5500](http://127.0.0.1:5500). Use an existing account in your backend database to sign in. Update the account's shipping details under **Profile** before placing a test order.
+4. Open [http://127.0.0.1:5500](http://127.0.0.1:5500). Use **Sign in → Create an account** to register, or sign in with an existing account. Update the account's shipping details under **Profile** before placing a test order.
 
 ## How the storefront works
 
 - The catalog sends category, price range, and genre or accessory type filters to `GET /products`. Category names come from `GET /categories`.
+- Account creation submits a standard customer account to `POST /register` and returns to sign-in when the API confirms it.
 - Axios sends the JWT with protected requests only. Logout removes the stored session, cancels its outstanding requests, and clears private data from the page.
 - Cart quantities, line totals, and the cart total come from the API. **Place order** submits the cart to `POST /orders`, shows the returned order number, and reloads the cleared cart.
 - Order placement uses the backend's order endpoint. The backend currently has no payment-processing integration.
-- GSAP animates the initial hero, catalog cards, dialogs, cart drawer, and feedback. The interface honors the browser's reduced-motion setting.
+- GSAP animates the hero entrance, its background position during scrolling, the main button's hover arrow, dialogs, the cart drawer, and feedback. Catalog cards reveal in groups as they enter the viewport while scrolling. The interface honors the browser's reduced-motion setting.
 
 ## Screenshots
 
@@ -39,4 +40,4 @@ HTML, CSS, vanilla JavaScript, Bootstrap, Axios, Mustache, and GSAP. Libraries a
 
 ## AI assistance
 
-OpenAI Codex assisted with the frontend redesign, implementation, GSAP integration, and documentation. Codex also ran browser checks against the existing Spring Boot API with an isolated MySQL database to validate the catalog, authentication, profile, cart, and checkout flows.
+OpenAI Codex assisted with the frontend redesign, implementation, account registration, GSAP integration, and documentation. Codex also ran browser checks against the existing Spring Boot API with an isolated MySQL database to validate the catalog, authentication, profile, cart, and checkout flows.
